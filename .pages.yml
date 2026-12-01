@@ -1,5 +1,6 @@
-# Pages CMS — the editor the Εργαστήρι uses to change the announcement strip and the photos.
-# Uploads land in ph/<folder>; .github/workflows/site.yml shrinks them, removes hidden data (GPS) and makes the small copy in t/.
+# Pages CMS — the editor the Εργαστήρι uses. One sidebar item per part of the site; photos first, then texts.
+# Uploads land in ph/<folder>; .github/workflows/site.yml shrinks them, removes hidden data (GPS) and makes the small copy in t/,
+# runs all checks and publishes only if they pass.
 media:
   input: ph
   output: /ph
@@ -11,92 +12,180 @@ content:
     type: file
     path: a/data/banner.json
     fields:
-      - name: show
-        label: Εμφάνιση της πορτοκαλί μπάρας
-        type: boolean
-      - name: text
-        label: Κείμενο
-        description: Μία γραμμή, φαίνεται σε όλες τις σελίδες κάτω από το μενού.
-        type: string
-        required: true
-        options:
-          maxlength: 140
+      - { name: show, label: Εμφάνιση της πορτοκαλί μπάρας, type: boolean }
+      - { name: text, label: Κείμενο, description: "Μία γραμμή, φαίνεται σε όλες τις σελίδες κάτω από το μενού.", type: string, required: true, options: { maxlength: 140 } }
       - name: link
         label: Πατώντας τη μπάρα
         type: select
         options:
           values:
             - { value: none, label: "— τίποτα —" }
-            - { value: tel, label: "Καλεί το 694 726 5957" }
+            - { value: tel, label: "Καλεί το κινητό (από την Επικοινωνία)" }
             - { value: programma, label: "Πηγαίνει στο Πρόγραμμα" }
             - { value: epikoinonia, label: "Πηγαίνει στην Επικοινωνία" }
-  - name: photos
-    label: Φωτογραφίες
+  - name: home
+    label: Αρχική
     type: file
-    path: a/data/photos.json
+    path: a/data/home.json
     fields:
-      - name: hero
-        label: Αρχική – φωτογραφίες πάνω πάνω (με τη σειρά)
-        type: image
+      - { name: hero, label: "Φωτογραφίες πάνω πάνω (σύρετε για σειρά)", type: image, options: { path: ph, multiple: true } }
+      - { name: introTitle, label: Πρώτη γραμμή κειμένου (με έντονα), type: string, required: true }
+      - { name: introText, label: Υπόλοιπο κείμενο (κάθε γραμμή σε νέα σειρά), type: text }
+  - name: ergastiri
+    label: "Το Εργαστήρι"
+    type: file
+    path: a/data/sections/ergastiri.json
+    fields:
+      - { name: works, label: "Σελίδα – Φωτογραφίες (σύρετε για σειρά)", type: image, options: { path: ph/er, multiple: true } }
+      - { name: tile, label: "Αρχική – σταθερή φωτογραφία (πλακάκι)", type: image, options: { path: ph/er } }
+      - { name: slideshow, label: "Αρχική – εναλλασσόμενες πίσω από το κείμενο (η 1η = η σταθερή)", type: image, options: { path: ph/er, multiple: true } }
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: short, label: "Σύντομο όνομα (μενού και πλακάκι)", type: string, required: true }
+      - { name: tileLine, label: "Γραμμή κάτω από το όνομα στο πλακάκι", type: string }
+      - { name: subtitle, label: "Υπότιτλος (κάτω από τον τίτλο)", type: string }
+      - { name: lead, label: Πρώτη παράγραφος, type: text, required: true }
+      - { name: more, label: Υπόλοιπες παράγραφοι, type: text, list: true }
+      - { name: when, label: "Κουτί «Πρόγραμμα» στη σελίδα", type: text }
+  - name: sxedio
+    label: "Ελεύθερο & Γραμμικό"
+    type: file
+    path: a/data/sections/sxedio.json
+    fields:
+      - { name: works, label: "Σελίδα – Φωτογραφίες Έργων (σύρετε για σειρά)", type: image, options: { path: ph/sx-el, multiple: true } }
+      - { name: class, label: "Σελίδα – Φωτογραφίες Τμήματος (σύρετε για σειρά)", type: image, options: { path: ph/sx-cl, multiple: true } }
+      - { name: tile, label: "Αρχική – σταθερή φωτογραφία (πλακάκι)", type: image, options: { path: ph/sx-el } }
+      - { name: slideshow, label: "Αρχική – εναλλασσόμενες πίσω από το κείμενο (η 1η = η σταθερή)", type: image, options: { path: ph/sx-el, multiple: true } }
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: short, label: "Σύντομο όνομα (μενού και πλακάκι)", type: string, required: true }
+      - { name: tileLine, label: "Γραμμή κάτω από το όνομα στο πλακάκι", type: string }
+      - { name: subtitle, label: "Υπότιτλος (κάτω από τον τίτλο)", type: string }
+      - { name: lead, label: Πρώτη παράγραφος, type: text, required: true }
+      - { name: more, label: Υπόλοιπες παράγραφοι, type: text, list: true }
+      - { name: when, label: "Κουτί «Πρόγραμμα» στη σελίδα", type: text }
+  - name: paidiko
+    label: "Παιδικό – Εφηβικό"
+    type: file
+    path: a/data/sections/paidiko.json
+    fields:
+      - { name: works, label: "Σελίδα – Φωτογραφίες Έργων (σύρετε για σειρά)", type: image, options: { path: ph/pa, multiple: true } }
+      - { name: class, label: "Σελίδα – Φωτογραφίες Τμήματος (σύρετε για σειρά)", type: image, options: { path: ph/pa-cl, multiple: true } }
+      - { name: tile, label: "Αρχική – σταθερή φωτογραφία (πλακάκι)", type: image, options: { path: ph/pa } }
+      - { name: slideshow, label: "Αρχική – εναλλασσόμενες πίσω από το κείμενο (η 1η = η σταθερή)", type: image, options: { path: ph/pa, multiple: true } }
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: short, label: "Σύντομο όνομα (μενού και πλακάκι)", type: string, required: true }
+      - { name: tileLine, label: "Γραμμή κάτω από το όνομα στο πλακάκι", type: string }
+      - { name: subtitle, label: "Υπότιτλος (κάτω από τον τίτλο)", type: string }
+      - { name: lead, label: Πρώτη παράγραφος, type: text, required: true }
+      - { name: more, label: Υπόλοιπες παράγραφοι, type: text, list: true }
+      - { name: when, label: "Κουτί «Πρόγραμμα» στη σελίδα", type: text }
+  - name: enilikes
+    label: "Ενηλίκων"
+    type: file
+    path: a/data/sections/enilikes.json
+    fields:
+      - { name: works, label: "Σελίδα – Φωτογραφίες (σύρετε για σειρά)", type: image, options: { path: ph/en, multiple: true } }
+      - { name: tile, label: "Αρχική – σταθερή φωτογραφία (πλακάκι)", type: image, options: { path: ph/en } }
+      - { name: slideshow, label: "Αρχική – εναλλασσόμενες πίσω από το κείμενο (η 1η = η σταθερή)", type: image, options: { path: ph/en, multiple: true } }
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: short, label: "Σύντομο όνομα (μενού και πλακάκι)", type: string, required: true }
+      - { name: tileLine, label: "Γραμμή κάτω από το όνομα στο πλακάκι", type: string }
+      - { name: subtitle, label: "Υπότιτλος (κάτω από τον τίτλο)", type: string }
+      - { name: lead, label: Πρώτη παράγραφος, type: text, required: true }
+      - { name: more, label: Υπόλοιπες παράγραφοι, type: text, list: true }
+      - { name: when, label: "Κουτί «Πρόγραμμα» στη σελίδα", type: text }
+  - name: kalon
+    label: "Καλών Τεχνών"
+    type: file
+    path: a/data/sections/kalon.json
+    fields:
+      - { name: works, label: "Σελίδα – Φωτογραφίες (σύρετε για σειρά)", type: image, options: { path: ph/ka, multiple: true } }
+      - { name: tile, label: "Αρχική – σταθερή φωτογραφία (πλακάκι)", type: image, options: { path: ph/ka } }
+      - { name: slideshow, label: "Αρχική – εναλλασσόμενες πίσω από το κείμενο (η 1η = η σταθερή)", type: image, options: { path: ph/ka, multiple: true } }
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: short, label: "Σύντομο όνομα (μενού και πλακάκι)", type: string, required: true }
+      - { name: tileLine, label: "Γραμμή κάτω από το όνομα στο πλακάκι", type: string }
+      - { name: subtitle, label: "Υπότιτλος (κάτω από τον τίτλο)", type: string }
+      - { name: lead, label: Πρώτη παράγραφος, type: text, required: true }
+      - { name: more, label: Υπόλοιπες παράγραφοι, type: text, list: true }
+      - { name: when, label: "Κουτί «Πρόγραμμα» στη σελίδα", type: text }
+  - name: fakelos
+    label: "Φάκελος εξωτερικού"
+    type: file
+    path: a/data/sections/fakelos.json
+    fields:
+      - { name: works, label: "Σελίδα – Φωτογραφίες (σύρετε για σειρά)", type: image, options: { path: ph/ka, multiple: true } }
+      - { name: tile, label: "Αρχική – σταθερή φωτογραφία (πλακάκι)", type: image, options: { path: ph/ka } }
+      - { name: slideshow, label: "Αρχική – εναλλασσόμενες πίσω από το κείμενο (η 1η = η σταθερή)", type: image, options: { path: ph/ka, multiple: true } }
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: short, label: "Σύντομο όνομα (μενού και πλακάκι)", type: string, required: true }
+      - { name: tileLine, label: "Γραμμή κάτω από το όνομα στο πλακάκι", type: string }
+      - { name: subtitle, label: "Υπότιτλος (κάτω από τον τίτλο)", type: string }
+      - { name: lead, label: Πρώτη παράγραφος, type: text, required: true }
+      - { name: more, label: Υπόλοιπες παράγραφοι, type: text, list: true }
+      - { name: when, label: "Κουτί «Πρόγραμμα» στη σελίδα", type: text }
+  - name: nadia
+    label: "Νάντια Αδαμοπούλου"
+    type: file
+    path: a/data/sections/nadia.json
+    fields:
+      - { name: works, label: "Σελίδα – Φωτογραφίες (σύρετε για σειρά)", type: image, options: { path: ph/na, multiple: true } }
+      - { name: tile, label: "Αρχική – σταθερή φωτογραφία (πλακάκι)", type: image, options: { path: ph/na } }
+      - { name: slideshow, label: "Αρχική – εναλλασσόμενες πίσω από το κείμενο (η 1η = η σταθερή)", type: image, options: { path: ph/na, multiple: true } }
+      - { name: title, label: Τίτλος, type: string, required: true }
+      - { name: short, label: "Σύντομο όνομα (μενού και πλακάκι)", type: string, required: true }
+      - { name: tileLine, label: "Γραμμή κάτω από το όνομα στο πλακάκι", type: string }
+      - { name: subtitle, label: "Υπότιτλος (κάτω από τον τίτλο)", type: string }
+      - { name: lead, label: Πρώτη παράγραφος, type: text, required: true }
+      - { name: more, label: Υπόλοιπες παράγραφοι, type: text, list: true }
+      - { name: when, label: "Κουτί «Πρόγραμμα» στη σελίδα", type: text }
+  - name: schedule
+    label: Πρόγραμμα
+    type: file
+    path: a/data/schedule.json
+    fields:
+      - name: days
+        label: Ημέρες
+        type: object
         list: true
-        options: { path: ph }
-      - name: tile
-        label: Αρχική – σταθερή φωτογραφία κάθε τμήματος
+        fields:
+          - { name: day, label: "Ημέρα (π.χ. ΤΕΤΑΡΤΗ)", type: string, required: true }
+          - name: slots
+            label: Ώρες
+            type: object
+            list: true
+            fields:
+              - { name: time, label: "Ώρα (π.χ. 17.00–20.00)", type: string, required: true }
+              - { name: classes, label: Τμήματα, type: string, required: true }
+      - { name: note, label: "Σημείωση κάτω από το πρόγραμμα (το κομμάτι πριν από «:» γίνεται έντονο)", type: string }
+  - name: contact
+    label: Επικοινωνία
+    type: file
+    path: a/data/contact.json
+    fields:
+      - { name: freeLesson, label: Πρώτη πρόταση, type: string }
+      - { name: address, label: "Διεύθυνση (κάθε γραμμή σε νέα σειρά)", type: text, required: true }
+      - { name: mobile, label: "Κινητό (κουμπί πάνω δεξιά, Viber, WhatsApp)", type: string, required: true }
+      - { name: landline, label: Σταθερό, type: string }
+      - { name: email, label: Email, type: string }
+      - name: social
+        label: "Μέσα κοινωνικής δικτύωσης (πλήρης διεύθυνση, π.χ. https://instagram.com/...)"
         type: object
         fields:
-          - { name: sxedio, label: "Ελεύθερο & Γραμμικό", type: image, options: { path: ph/sx-el } }
-          - { name: paidiko, label: "Παιδικό – Εφηβικό", type: image, options: { path: ph/pa } }
-          - { name: enilikes, label: "Ενηλίκων", type: image, options: { path: ph/en } }
-          - { name: kalon, label: "Καλών Τεχνών", type: image, options: { path: ph/ka } }
-          - { name: fakelos, label: "Φάκελος εξωτερικού", type: image, options: { path: ph/ka } }
-          - { name: nadia, label: "Νάντια Αδαμοπούλου", type: image, options: { path: ph/na } }
-      - name: homeRotation
-        label: Αρχική – εναλλασσόμενες φωτογραφίες κάθε τμήματος (η 1η = η σταθερή)
+          - { name: instagram, label: Instagram, type: string }
+          - { name: facebook, label: Facebook, type: string }
+          - { name: tiktok, label: TikTok, type: string }
+          - { name: linkedin, label: LinkedIn, type: string }
+      - { name: controller, label: "Υπεύθυνη επεξεργασίας (κάτω κάτω στη σελίδα)", type: string }
+  - name: links
+    label: Σύνδεσμοι
+    type: file
+    path: a/data/links.json
+    fields:
+      - name: links
+        label: Σύνδεσμοι (σύρετε για σειρά)
         type: object
+        list: true
         fields:
-          - { name: sxedio, label: "Ελεύθερο & Γραμμικό", type: image, list: true, options: { path: ph/sx-el } }
-          - { name: paidiko, label: "Παιδικό – Εφηβικό", type: image, list: true, options: { path: ph/pa } }
-          - { name: enilikes, label: "Ενηλίκων", type: image, list: true, options: { path: ph/en } }
-          - { name: kalon, label: "Καλών Τεχνών", type: image, list: true, options: { path: ph/ka } }
-          - { name: nadia, label: "Νάντια Αδαμοπούλου", type: image, list: true, options: { path: ph/na } }
-      - name: pages
-        label: Σελίδα κάθε τμήματος
-        type: object
-        fields:
-          - name: sxedio
-            label: "Ελεύθερο & Γραμμικό"
-            type: object
-            fields:
-              - { name: works, label: "Φωτογραφίες Έργων", type: image, list: true, options: { path: ph/sx-el } }
-              - { name: class, label: "Φωτογραφίες Τμήματος", type: image, list: true, options: { path: ph/sx-cl } }
-          - name: paidiko
-            label: "Παιδικό – Εφηβικό"
-            type: object
-            fields:
-              - { name: works, label: "Φωτογραφίες Έργων", type: image, list: true, options: { path: ph/pa } }
-              - { name: class, label: "Φωτογραφίες Τμήματος", type: image, list: true, options: { path: ph/pa-cl } }
-          - name: enilikes
-            label: "Ενηλίκων"
-            type: object
-            fields:
-              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/en } }
-          - name: kalon
-            label: "Καλών Τεχνών"
-            type: object
-            fields:
-              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/ka } }
-          - name: fakelos
-            label: "Φάκελος εξωτερικού"
-            type: object
-            fields:
-              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/ka } }
-          - name: ergastiri
-            label: "Το Εργαστήρι"
-            type: object
-            fields:
-              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/er } }
-          - name: nadia
-            label: "Νάντια Αδαμοπούλου"
-            type: object
-            fields:
-              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/na } }
+          - { name: name, label: Όνομα, type: string, required: true }
+          - { name: url, label: "Διεύθυνση (https://...)", type: string, required: true }
+          - { name: place, label: "Πόλη (προαιρετικά)", type: string }

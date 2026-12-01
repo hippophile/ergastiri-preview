@@ -48,7 +48,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Checks (editor content, photos, the client's PDF points)
+      - name: Checks (editor files, every text, photos, the client's PDF points)
         run: |
           npm install --prefix /tmp/pw --no-save --silent playwright-core@1.49.1
           npx -y playwright@1.49.1 install --with-deps chromium
@@ -56,6 +56,7 @@ jobs:
           sleep 2
           export PWCORE=/tmp/pw/node_modules/playwright-core
           node tests/editor.test.js
+          node tests/content.test.js
           node tests/photos.test.js
           node tests/pdf.test.js
 

@@ -10,9 +10,15 @@ const thumbOf = p => p.replace(/\/([^/]+)$/, '/t/$1');
 const im = (args) => { try { return execFileSync('magick', ['identify', ...args], { encoding: 'utf8' }); } catch (e) { return execFileSync('identify', args, { encoding: 'utf8' }); } };
 
 (async () => {
-  const banner = read('a/data/banner.json'), photos = read('a/data/photos.json');
+  const banner = read('a/data/banner.json'), home = read('a/data/home.json');
+  const IDS = ['ergastiri', 'sxedio', 'paidiko', 'enilikes', 'kalon', 'fakelos', 'nadia'];
+  const S = Object.fromEntries(IDS.map(id => [id, read('a/data/sections/' + id + '.json')]));
+  // the same shape the page builds from the files
+  const photos = home && IDS.every(id => S[id]) ? { hero: home.hero, tile: Object.fromEntries(IDS.filter(id => S[id].tile).map(id => [id, S[id].tile])),
+    homeRotation: Object.fromEntries(IDS.filter(id => (S[id].slideshow || []).length).map(id => [id, S[id].slideshow])),
+    pages: Object.fromEntries(IDS.map(id => [id, { works: S[id].works || [], class: S[id].class || [] }])) } : null;
   ok(!!banner && typeof banner.text === 'string' && typeof banner.show === 'boolean', 'a/data/banner.json exists {show, text, link}');
-  ok(!!photos && Array.isArray(photos.hero) && photos.pages && photos.tile && photos.homeRotation, 'a/data/photos.json exists {hero, tile, homeRotation, pages}');
+  ok(!!photos && Array.isArray(photos.hero), 'home.json + 7 section files hold all photo lists');
   ok(!fs.existsSync(path.join(ROOT, 'a/photos.js')), 'old a/photos.js is gone (one source of truth)');
   ok(fs.existsSync(path.join(ROOT, '.pages.yml')), '.pages.yml (editor config) exists');
   if (!banner || !photos) { console.log('FAILS:', fails); process.exit(1); }
@@ -39,7 +45,7 @@ const im = (args) => { try { return execFileSync('magick', ['identify', ...args]
   // 3. the page uses photos.json (paths like /ph/pa/x.jpg)
   await p.goto(BASE + '?t=' + Date.now(), { waitUntil: 'networkidle' });
   const hs = await p.evaluate(() => [...document.querySelectorAll('.slide[data-g="hero"] img')].map(i => i.getAttribute('src') || i.dataset.src));
-  ok(hs.length === photos.hero.length && hs.every((x, i) => x.endsWith(photos.hero[i].replace(/^\//, ''))), 'top slideshow = photos.json hero, in order');
+  ok(hs.length === photos.hero.length && hs.every((x, i) => x.endsWith(photos.hero[i].replace(/^\//, ''))), 'top slideshow = home.json hero, in order');
   await b.close();
   // 4. every referenced photo is web-ready: exists, has a small copy, ≤1600px, no hidden data (EXIF/GPS)
   const all = new Set([...photos.hero, ...Object.values(photos.tile), ...Object.values(photos.homeRotation).flat(), ...Object.values(photos.pages).flatMap(o => [...(o.works || []), ...(o.class || [])])]);
