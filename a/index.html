@@ -676,7 +676,10 @@ button{font:inherit;color:inherit}
   var topBtn = document.querySelector('.totop');
   var syncTop = function () { topBtn.classList.toggle('show', window.scrollY > 300 && state.lb == null); };
   window.addEventListener('scroll', syncTop, { passive: true });
-  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); topBtn.blur(); syncTop(); });
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); topBtn.blur();
+    setTimeout(function () { if (window.scrollY > 40) window.scrollTo(0, 0); }, 1400);  // safety net: e.g. trackpad momentum
+  });
   render();
 })();
 </script>
