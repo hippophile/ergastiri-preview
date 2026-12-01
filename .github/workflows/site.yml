@@ -48,7 +48,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Checks (editor files, every text, photos, the client's PDF points)
+      - name: Checks (editor files, every text, photos)
         run: |
           npm install --prefix /tmp/pw --no-save --silent playwright-core@1.49.1
           npx -y playwright@1.49.1 install --with-deps chromium
@@ -58,7 +58,7 @@ jobs:
           node tests/editor.test.js
           node tests/content.test.js
           node tests/photos.test.js
-          node tests/pdf.test.js
+          # tests/pdf.test.js checks the client's exact 2026 wording: run it by hand, not as a gate (she may change texts)
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

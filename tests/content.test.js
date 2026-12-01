@@ -44,7 +44,7 @@ const IDS = ['ergastiri', 'sxedio', 'paidiko', 'enilikes', 'kalon', 'fakelos', '
   // contact
   const tel = n => 'tel:+30' + n.replace(/\D/g, '');
   const c = await p.evaluate(() => ({ hrefs: [...document.querySelectorAll('#epikoinonia a')].map(a => a.getAttribute('href')), cta: document.querySelector('.deskcta').innerText, ctaHref: document.querySelector('.deskcta').getAttribute('href'), addr: document.querySelector('.cfree').nextElementSibling.innerText, free: document.querySelector('.cfree').innerText, ctrl: document.querySelector('.foot .ctrl').innerText }));
-  ok(c.hrefs.includes(tel(contact.landline)) && c.hrefs.includes(tel(contact.mobile)) && c.hrefs.includes('mailto:' + contact.email), 'contact phones + email = contact.json');
+  ok((!contact.landline || c.hrefs.includes(tel(contact.landline))) && c.hrefs.includes(tel(contact.mobile)) && (!contact.email || c.hrefs.includes('mailto:' + contact.email)), 'contact phones + email = contact.json');
   ok(c.ctaHref === tel(contact.mobile) && norm(c.cta).includes(norm(contact.mobile)), 'top-right button calls the mobile from contact.json');
   ok(c.hrefs.some(h => h && h.startsWith('viber://chat?number=%2B30' + contact.mobile.replace(/\D/g, ''))) && c.hrefs.includes('https://wa.me/30' + contact.mobile.replace(/\D/g, '')), 'Viber + WhatsApp use the mobile');
   ok(norm(c.addr) === norm(contact.address) && norm(c.free) === norm(contact.freeLesson) && norm(c.ctrl).includes(norm(contact.controller)), 'address, free-lesson line, data controller = contact.json');

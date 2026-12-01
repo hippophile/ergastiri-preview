@@ -1,3 +1,4 @@
+// ONE-OFF acceptance test for the client's 2026 corrections PDF (exact wording). Not a publish gate: she may change texts later.
 // One line per point of "διορθώσεις site Εργαστηρίου.pdf", in the PDF's order.
 const { chromium } = require(process.env.PWCORE || 'playwright-core');
 const URL = process.env.URL || ((process.env.BASE || 'http://127.0.0.1:8765') + '/a/');

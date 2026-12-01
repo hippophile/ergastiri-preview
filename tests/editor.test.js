@@ -29,9 +29,9 @@ const im = (args) => { try { return execFileSync('magick', ['identify', ...args]
   await p.goto(BASE + '?t=' + Date.now(), { waitUntil: 'networkidle' });
   const strip = async () => p.evaluate(() => { const s = document.querySelector('.promo'); return s ? { text: s.innerText.trim(), href: (s.querySelector('a') || {}).getAttribute ? s.querySelector('a').getAttribute('href') : null } : null; });
   let s = await strip();
-  ok(s && s.text.replace(/\s+/g, ' ').includes(banner.text), 'home: strip shows the text from banner.json');
+  ok(banner.show ? (s && s.text.replace(/\s+/g, ' ').includes(banner.text)) : !s, 'home: strip follows banner.json (' + (banner.show ? 'on' : 'off') + ')');
   await p.evaluate(() => document.querySelector('#paidiko .morebtn').click()); await p.waitForTimeout(300);
-  s = await strip(); ok(s && s.text.replace(/\s+/g, ' ').includes(banner.text), 'department page: same strip');
+  s = await strip(); ok(banner.show ? (s && s.text.replace(/\s+/g, ' ').includes(banner.text)) : !s, 'department page: same strip');
   // 2. switching it off hides it; links work
   const variant = async (v) => { const q = await b.newPage({ viewport: { width: 1440, height: 900 } });
     await q.route('**/data/banner.json*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(Object.assign({}, banner, v)) }));

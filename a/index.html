@@ -715,7 +715,7 @@ window.__site = function () {
       IDS.forEach(function (id) { var s = C.sections[id];
         if (s.tile) P.tile[id] = s.tile;
         if ((s.slideshow || []).length) P.homeRotation[id] = s.slideshow;
-        P.pages[id] = { works: s.works || [] }; if (s['class']) P.pages[id]['class'] = s['class']; });
+        P.pages[id] = { works: s.works || [] }; if ((s['class'] || []).length) P.pages[id]['class'] = s['class']; });
       window.CONTENT = C; window.BANNER = C.banner; window.PHOTOS = P;
     }, function () {})
     .then(function () { window.__site(); });
