@@ -674,7 +674,7 @@ button{font:inherit;color:inherit}
   if (!reduce) setInterval(function () { state.idx = (state.idx + 1) % 1260; syncSlides(); }, 5000);
 
   var topBtn = document.querySelector('.totop');
-  var syncTop = function () { topBtn.classList.toggle('show', window.scrollY > window.innerHeight && state.lb == null); };
+  var syncTop = function () { topBtn.classList.toggle('show', window.scrollY > 300 && state.lb == null); };
   window.addEventListener('scroll', syncTop, { passive: true });
   topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); topBtn.blur(); syncTop(); });
   render();
