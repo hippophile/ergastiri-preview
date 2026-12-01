@@ -222,6 +222,9 @@ button{font:inherit;color:inherit}
 .progx{margin:0;font-size:17px;color:var(--body)}
 @media (max-width:760px){.onlyd{display:none !important}.dots{display:none}}
 .foot .ctrl{flex-basis:100%;margin:0}
+.totop{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:var(--ink);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(42,22,56,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.totop:hover{background:var(--brand)}
 .prog h2,#syndesmoi h2,.dhero.plain .dh1{color:var(--brand)}
 .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:14px 48px;font-size:17px;line-height:1.5}
 .links a{color:var(--brand);text-underline-offset:3px}
@@ -265,6 +268,7 @@ button{font:inherit;color:inherit}
 </style>
 
 <div id="app"></div>
+<button type="button" class="totop" aria-label="Επιστροφή στην αρχή" title="Επιστροφή στην αρχή"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
 
 <script src="photos.js"></script>
 <script>
@@ -419,7 +423,7 @@ button{font:inherit;color:inherit}
 
   // ---- actions ----
   var seen = {};
-  function render() { document.getElementById('app').innerHTML = view(); seen = {}; bind(); syncSlides(); }
+  function render() { document.getElementById('app').innerHTML = view(); seen = {}; bind(); syncSlides(); if (typeof syncTop === 'function') syncTop(); }
   window.addEventListener('scroll', function () { if (Object.keys(seen).length < 12) syncSlides(); }, { passive: true });
   function set(patch) { Object.keys(patch).forEach(function (k) { state[k] = patch[k]; }); render(); }
   function go(page) { set({ page: page, navOpen: false, lb: null }); jumpTop(); }
@@ -669,6 +673,10 @@ button{font:inherit;color:inherit}
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (!reduce) setInterval(function () { state.idx = (state.idx + 1) % 1260; syncSlides(); }, 5000);
 
+  var topBtn = document.querySelector('.totop');
+  var syncTop = function () { topBtn.classList.toggle('show', window.scrollY > window.innerHeight && state.lb == null); };
+  window.addEventListener('scroll', syncTop, { passive: true });
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); topBtn.blur(); syncTop(); });
   render();
 })();
 </script>
