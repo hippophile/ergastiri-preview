@@ -270,9 +270,8 @@ button{font:inherit;color:inherit}
 <div id="app"></div>
 <button type="button" class="totop" aria-label="Επιστροφή στην αρχή" title="Επιστροφή στην αρχή"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
 
-<script src="photos.js"></script>
 <script>
-(function () {
+window.__site = function () {
   'use strict';
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -403,8 +402,15 @@ button{font:inherit;color:inherit}
   ];
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var PH = window.PHOTOS || { hero: [], tile: {}, homeRotation: {}, pages: {} };
-  var big = function (id) { return '../ph/' + id + '.jpg'; };
-  var thumb = function (id) { return '../ph/' + id.replace('/', '/t/') + '.jpg'; };
+  var big = function (p) { return '../' + String(p).replace(/^\//, ''); };
+  var thumb = function (p) { return big(p).replace(/\/([^/]+)$/, '/t/$1'); };
+  var BN = window.BANNER || { show: false };
+  var BN_LINK = { tel: { href: TEL }, programma: { href: '#programma', sec: 'programma' }, epikoinonia: { href: '#epikoinonia', sec: 'epikoinonia' } };
+  function promo() {
+    if (!BN.show || !BN.text) return '';
+    var L = BN_LINK[BN.link];
+    return '<div class="promo" role="note"><div class="wrap">' + (L ? '<a href="' + L.href + '"' + (L.sec ? ' data-sec="' + L.sec + '"' : '') + '>' + esc(BN.text) + '</a>' : '<span>' + esc(BN.text) + '</span>') + '</div></div>';
+  }
   var LOGO = '<defs><mask id="{id}a" maskUnits="userSpaceOnUse" x="0" y="0" width="920" height="720"><rect width="920" height="720" fill="#fff"/><g fill="#000"><path d="M454.6,254 L497.4,276 L274.6,698 A22,22 0 0 1 235.4,678 Z"/><ellipse cx="618.9" cy="268.7" rx="36" ry="27" transform="rotate(146 618.9 268.7)"/><polygon points="657,243 635,282 612.6,248.8"/><polygon points="591.9,311 569.5,277.8 521.5,310.3 543.9,343.5"/><path d="M537.2,347.9 L514.8,314.7 L47.8,630.8 A19,19 0 0 0 69,662.4 Z"/><ellipse cx="275" cy="250" rx="58" ry="38"/></g></mask><mask id="{id}b" maskUnits="userSpaceOnUse" x="0" y="0" width="920" height="720"><rect width="920" height="720" fill="#fff"/><path fill="#000" d="M28,330C26.8,297.5 34.3,258.3 48,230C61.7,201.7 83.0,177.0 110,160C137.0,143.0 178.3,131.3 210,128C241.7,124.7 278.7,136.0 300,140C321.3,144.0 328.0,159.5 338,152C348.0,144.5 346.3,111.7 360,95C373.7,78.3 395.0,61.2 420,52C445.0,42.8 476.7,39.0 510,40C543.3,41.0 583.3,46.3 620,58C656.7,69.7 697.5,88.0 730,110C762.5,132.0 793.7,160.0 815,190C836.3,220.0 852.2,258.3 858,290C863.8,321.7 859.7,353.3 850,380C840.3,406.7 825.0,428.3 800,450C775.0,471.7 738.3,491.7 700,510C661.7,528.3 615.0,548.0 570,560C525.0,572.0 471.7,580.0 430,582C388.3,584.0 355.0,578.2 320,572C285.0,565.8 253.3,557.8 220,545C186.7,532.2 147.5,515.0 120,495C92.5,475.0 70.3,452.5 55,425C39.7,397.5 29.2,362.5 28,330Z"/></mask></defs><path fill="#fff" mask="url(#{id}a)" d="M28,330C26.8,297.5 34.3,258.3 48,230C61.7,201.7 83.0,177.0 110,160C137.0,143.0 178.3,131.3 210,128C241.7,124.7 278.7,136.0 300,140C321.3,144.0 328.0,159.5 338,152C348.0,144.5 346.3,111.7 360,95C373.7,78.3 395.0,61.2 420,52C445.0,42.8 476.7,39.0 510,40C543.3,41.0 583.3,46.3 620,58C656.7,69.7 697.5,88.0 730,110C762.5,132.0 793.7,160.0 815,190C836.3,220.0 852.2,258.3 858,290C863.8,321.7 859.7,353.3 850,380C840.3,406.7 825.0,428.3 800,450C775.0,471.7 738.3,491.7 700,510C661.7,528.3 615.0,548.0 570,560C525.0,572.0 471.7,580.0 430,582C388.3,584.0 355.0,578.2 320,572C285.0,565.8 253.3,557.8 220,545C186.7,532.2 147.5,515.0 120,495C92.5,475.0 70.3,452.5 55,425C39.7,397.5 29.2,362.5 28,330Z"/><g fill="#fff" mask="url(#{id}b)"><path d="M454.6,254 L497.4,276 L274.6,698 A22,22 0 0 1 235.4,678 Z"/><ellipse cx="618.9" cy="268.7" rx="36" ry="27" transform="rotate(146 618.9 268.7)"/><polygon points="657,243 635,282 612.6,248.8"/><polygon points="591.9,311 569.5,277.8 521.5,310.3 543.9,343.5"/><path d="M537.2,347.9 L514.8,314.7 L47.8,630.8 A19,19 0 0 0 69,662.4 Z"/></g><polygon fill="#E0662F" points="514,184 460,243 503,265"/>';
   function logoSvg(id) { return '<svg class="mark" viewBox="0 0 920 720" aria-hidden="true" focusable="false">' + LOGO.replace(/\{id\}/g, id) + '</svg>'; }
   sections.forEach(function (c, i) {
@@ -598,7 +604,7 @@ button{font:inherit;color:inherit}
   function view() {
     var cur = sections.filter(function (c) { return c.id === state.page; })[0];
     var main = cur ? detail(cur) : hero() + programma() + strips() + tiles() + (state.layout === '2' ? bands() : '') + (state.layout === '3' ? fbands() : '');
-    return header() + '<div class="promo" role="note"><div class="wrap"><span><b>1ο μάθημα δωρεάν</b> σε όλα τα τμήματα</span><span>· Κλείστε θέση: <a href="' + TEL + '">694 726 5957</a></span></div></div>' + '<main>' + main + '</main>' + contact() + switcher() + lightbox();
+    return header() + promo() + '<main>' + main + '</main>' + contact() + switcher() + lightbox();
   }
 
   // ---- events ----
@@ -681,7 +687,11 @@ button{font:inherit;color:inherit}
     setTimeout(function () { if (window.scrollY > 40) window.scrollTo(0, 0); }, 1400);  // safety net: e.g. trackpad momentum
   });
   render();
-})();
+};
+// content edited in the editor (Pages CMS): a/data/photos.json + a/data/banner.json
+Promise.all(['data/photos.json', 'data/banner.json'].map(function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.json(); }); }))
+  .then(function (d) { window.PHOTOS = d[0]; window.BANNER = d[1]; }, function () {})
+  .then(function () { window.__site(); });
 </script>
 
 </body></html>

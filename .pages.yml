@@ -1,0 +1,102 @@
+# Pages CMS — the editor the Εργαστήρι uses to change the announcement strip and the photos.
+# Uploads land in ph/<folder>; .github/workflows/site.yml shrinks them, removes hidden data (GPS) and makes the small copy in t/.
+media:
+  input: ph
+  output: /ph
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+content:
+  - name: banner
+    label: Ανακοίνωση
+    type: file
+    path: a/data/banner.json
+    fields:
+      - name: show
+        label: Εμφάνιση της πορτοκαλί μπάρας
+        type: boolean
+      - name: text
+        label: Κείμενο
+        description: Μία γραμμή, φαίνεται σε όλες τις σελίδες κάτω από το μενού.
+        type: string
+        required: true
+        options:
+          maxlength: 140
+      - name: link
+        label: Πατώντας τη μπάρα
+        type: select
+        options:
+          values:
+            - { value: none, label: "— τίποτα —" }
+            - { value: tel, label: "Καλεί το 694 726 5957" }
+            - { value: programma, label: "Πηγαίνει στο Πρόγραμμα" }
+            - { value: epikoinonia, label: "Πηγαίνει στην Επικοινωνία" }
+  - name: photos
+    label: Φωτογραφίες
+    type: file
+    path: a/data/photos.json
+    fields:
+      - name: hero
+        label: Αρχική – φωτογραφίες πάνω πάνω (με τη σειρά)
+        type: image
+        list: true
+        options: { path: ph }
+      - name: tile
+        label: Αρχική – σταθερή φωτογραφία κάθε τμήματος
+        type: object
+        fields:
+          - { name: sxedio, label: "Ελεύθερο & Γραμμικό", type: image, options: { path: ph/sx-el } }
+          - { name: paidiko, label: "Παιδικό – Εφηβικό", type: image, options: { path: ph/pa } }
+          - { name: enilikes, label: "Ενηλίκων", type: image, options: { path: ph/en } }
+          - { name: kalon, label: "Καλών Τεχνών", type: image, options: { path: ph/ka } }
+          - { name: fakelos, label: "Φάκελος εξωτερικού", type: image, options: { path: ph/ka } }
+          - { name: nadia, label: "Νάντια Αδαμοπούλου", type: image, options: { path: ph/na } }
+      - name: homeRotation
+        label: Αρχική – εναλλασσόμενες φωτογραφίες κάθε τμήματος (η 1η = η σταθερή)
+        type: object
+        fields:
+          - { name: sxedio, label: "Ελεύθερο & Γραμμικό", type: image, list: true, options: { path: ph/sx-el } }
+          - { name: paidiko, label: "Παιδικό – Εφηβικό", type: image, list: true, options: { path: ph/pa } }
+          - { name: enilikes, label: "Ενηλίκων", type: image, list: true, options: { path: ph/en } }
+          - { name: kalon, label: "Καλών Τεχνών", type: image, list: true, options: { path: ph/ka } }
+          - { name: nadia, label: "Νάντια Αδαμοπούλου", type: image, list: true, options: { path: ph/na } }
+      - name: pages
+        label: Σελίδα κάθε τμήματος
+        type: object
+        fields:
+          - name: sxedio
+            label: "Ελεύθερο & Γραμμικό"
+            type: object
+            fields:
+              - { name: works, label: "Φωτογραφίες Έργων", type: image, list: true, options: { path: ph/sx-el } }
+              - { name: class, label: "Φωτογραφίες Τμήματος", type: image, list: true, options: { path: ph/sx-cl } }
+          - name: paidiko
+            label: "Παιδικό – Εφηβικό"
+            type: object
+            fields:
+              - { name: works, label: "Φωτογραφίες Έργων", type: image, list: true, options: { path: ph/pa } }
+              - { name: class, label: "Φωτογραφίες Τμήματος", type: image, list: true, options: { path: ph/pa-cl } }
+          - name: enilikes
+            label: "Ενηλίκων"
+            type: object
+            fields:
+              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/en } }
+          - name: kalon
+            label: "Καλών Τεχνών"
+            type: object
+            fields:
+              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/ka } }
+          - name: fakelos
+            label: "Φάκελος εξωτερικού"
+            type: object
+            fields:
+              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/ka } }
+          - name: ergastiri
+            label: "Το Εργαστήρι"
+            type: object
+            fields:
+              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/er } }
+          - name: nadia
+            label: "Νάντια Αδαμοπούλου"
+            type: object
+            fields:
+              - { name: works, label: "Φωτογραφίες", type: image, list: true, options: { path: ph/na } }
