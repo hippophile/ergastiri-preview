@@ -6,14 +6,16 @@
 <style>
 /* Layout: the school's current page (dark menu, colour photos, cream timetable) rebuilt as a standalone page. Single committed look. */
 :root{
-  --ink:#171515; --ink2:#0D0C0B; --paper:#FFFFFF; --cream:#F6F2EC; --line:#E4DDD2;
+  --ink:#3F2253; --ink2:#2A1638; --paper:#FFFFFF; --cream:#F6F2EC; --line:#E4DDD2;
   --muted:#5E574E; --body:#3F3A37; --orange:#E0662F; --deep:#B4471A; --peach:#F2B48F; --warm:#F0EBE3;
-  --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; --serif:"EB Garamond",Georgia,"Times New Roman",serif; --didot:"GFS Didot",var(--serif);
   --gut:max(24px,env(safe-area-inset-left,0px)); --gutr:max(24px,env(safe-area-inset-right,0px));
   --hdr:68px;
 }
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;font-weight:600}
+/* client 2026-12: headings + wordmark in GFS Didot (one weight only, so never faux-bold) */
+h1,h2,.tname,.l1{font-family:var(--didot) !important;font-weight:400 !important;letter-spacing:0 !important}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
 a{color:var(--deep)}a:hover{color:#8A3412}
 button{font:inherit}
@@ -41,8 +43,8 @@ button{font:inherit}
 .dd:hover .chev,.dd:focus-within .chev{transform:rotate(180deg)}
 .ddlink{display:block;color:#fff;text-decoration:none;padding:12px 20px;font-size:17px;font-weight:600}
 .ddlink:hover,.ddlink:focus-visible{background:rgba(255,255,255,.08);color:var(--peach)}
-.ctabtn{background:var(--orange);color:var(--ink);text-decoration:none;font-size:16px;font-weight:800;padding:13px 18px;transition:background .2s;white-space:nowrap;display:inline-block;border:0;cursor:pointer}
-.ctabtn:hover{background:#F2874F;color:var(--ink)}
+.ctabtn{background:var(--orange);color:var(--ink2);text-decoration:none;font-size:16px;font-weight:800;padding:13px 18px;transition:background .2s;white-space:nowrap;display:inline-block;border:0;cursor:pointer}
+.ctabtn:hover{background:#F2874F;color:var(--ink2)}
 .ctabtn.big{font-size:17px;padding:15px 22px}
 .burger{display:none;width:48px;height:48px;background:var(--orange);border:0;cursor:pointer;align-items:center;justify-content:center}
 .mobnav{display:none;flex-direction:column;padding-bottom:20px}
@@ -75,8 +77,8 @@ button{font:inherit}
 .mhin .wrap{height:100%;padding-top:5vh;padding-bottom:44px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .mword{margin:0;font-weight:800;line-height:.88;letter-spacing:-.04em;font-size:clamp(64px,14vw,210px)}
 .mw1{display:block;animation:mtrack 2s ease both}
-.mw2{display:block;font-family:var(--serif);font-weight:400;font-style:italic;color:var(--cream);font-size:.9em;letter-spacing:-.01em;margin:-.02em 0 0 30%;text-shadow:0 0 40px rgba(10,9,8,.45);animation:mup 1.6s ease .9s both}
-@keyframes mtrack{from{opacity:0;letter-spacing:.3em}to{opacity:1;letter-spacing:-.04em}}
+.mw2{display:block;font-family:var(--didot);font-weight:400;font-style:normal;color:var(--cream);font-size:.9em;letter-spacing:-.01em;margin:-.02em 0 0 30%;text-shadow:0 0 40px rgba(10,9,8,.45);animation:mup 1.6s ease .9s both}
+@keyframes mtrack{from{opacity:0;letter-spacing:.3em}to{opacity:1;letter-spacing:0}}
 @keyframes mup{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
 .mmeta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
 @media (max-width:760px){.mw2{margin-left:18%}}
@@ -96,13 +98,6 @@ button{font:inherit}
 .soc{color:var(--warm);text-decoration:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;transition:color .2s,transform .2s}
 .soc svg{width:24px;height:24px}
 .soc:hover{color:var(--peach);transform:translateY(-2px)}
-.facts{background:var(--ink2);color:#fff;border-top:1px solid rgba(255,255,255,.08)}
-.factgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fact{padding:26px 24px 28px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
-.fact+.fact{border-left:1px solid rgba(255,255,255,.12);padding-left:24px}
-.fn{font-family:var(--serif);font-size:42px;line-height:1;color:var(--peach)}
-.fl{font-size:16px;line-height:1.5;color:#CFC7BB}
-@media (max-width:900px){.factgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}}
 
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;background:var(--ink)}
@@ -118,7 +113,6 @@ button{font:inherit}
 .tmore{font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .tmore span{transition:transform .2s}
 .tile:hover .tmore span{transform:translateX(4px)}
-.tcredit{position:absolute;right:14px;bottom:10px;font-family:var(--serif);font-style:italic;font-size:16px;color:#fff;text-shadow:1px 1px 3px #000}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{aspect-ratio:2/1}}
 @media (max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}.tile,.tile.wide{grid-column:auto;aspect-ratio:4/3}}
 
@@ -157,7 +151,7 @@ button{font:inherit}
 .band.plain .eyebrow{color:var(--deep)}
 .band.plain .lead{color:var(--body)}
 .band.plain .morehint{color:var(--muted)}
-.morebtn{background:var(--orange);color:var(--ink);border:0;cursor:pointer;padding:15px 24px;font-size:17px;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:background .2s}
+.morebtn{background:var(--orange);color:var(--ink2);border:0;cursor:pointer;padding:15px 24px;font-size:17px;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:background .2s}
 .morebtn:hover{background:#F2874F}
 .morebtn span{transition:transform .2s}
 .morebtn:hover span{transform:translateX(4px)}
@@ -166,7 +160,7 @@ button{font:inherit}
 .fscrim{position:absolute;inset:0;background:rgba(14,12,11,.22)}
 .fin{position:relative;padding-block:112px;display:flex}
 .fband.rev .fin{justify-content:flex-end}
-.fpanel{width:100%;max-width:620px;box-sizing:border-box;background:rgba(17,15,14,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;padding:44px 44px 40px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.fpanel{width:100%;max-width:620px;box-sizing:border-box;background:rgba(63,34,83,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;padding:44px 44px 40px;display:flex;flex-direction:column;gap:20px;min-width:0}
 .fpanel .lead{font-size:19px}
 @media (max-width:760px){.band,.fband{min-height:0}.scrim,.band.rev .scrim{background:rgba(14,12,11,.8)}.bandin,.fin{padding-block:72px}.fpanel{padding:28px 22px}.count{display:none}}
 @keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -215,13 +209,16 @@ button{font:inherit}
 .foot .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:15px}
 .foot a{color:#9C958B}
 /* free-lesson strip */
-.promo{background:var(--orange);color:var(--ink)}
+.promo{background:var(--orange);color:var(--ink2)}
 .promo .wrap{padding-block:10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 10px;font-size:17px;font-weight:600;text-align:center}
 .promo b{font-weight:800}
-.promo a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.promo a{color:var(--ink2);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .progx{margin:0;font-size:17px;color:var(--body)}
 @media (max-width:760px){.onlyd{display:none !important}.dots{display:none}}
 .foot .ctrl{flex-basis:100%;margin:0}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:14px 48px;font-size:17px;line-height:1.5}
+.links a{color:var(--ink);text-underline-offset:3px}
+.links a:hover{color:var(--deep)}
 /* round-2 fixes */
 .tline{font-size:17px;font-weight:600;line-height:1.35;max-width:30ch;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .spwho{margin:0;font-size:19px;font-weight:700;line-height:1.45}
@@ -316,7 +313,7 @@ button{font:inherit}
         ],
         links: [link('Δείτε φωτογραφίες του Εργαστηρίου', 'studio')] }),
       sec({ id: 'sxedio', num: '02', title: 'Τμήμα Ελεύθερου και Γραμμικού Σχεδίου', img: B + '6d3d31765c59fb96b215b66c79cbfd16.jpg', imgAlt: 'Έργο μαθητή, γραμμικό σχέδιο',
-        lead: 'Κάθε εκπαιδευτική διαδικασία αποτελεί συγκερασμό του γνωστικού με το συναισθηματικό στοιχεία. Αυτό γίνεται ιδιαιτέρως αισθητό στην απαιτητική διαδικασία συμμετοχής στις πανελλήνιες εξετάσεις για την εισαγωγή στην τριτοβάθμια εκπαίδευση (Σχολές Αρχιτεκτονικής, Εσωτερικής Αρχιτεκτονικής, Γραφιστικής, Συντήρησης Έργων Τέχνης).',
+        lead: 'Κάθε εκπαιδευτική διαδικασία αποτελεί συγκερασμό του γνωστικού με το συναισθηματικό στοιχείο. Αυτό γίνεται ιδιαιτέρως αισθητό στην απαιτητική διαδικασία συμμετοχής στις πανελλήνιες εξετάσεις για την εισαγωγή στην τριτοβάθμια εκπαίδευση (Σχολές Αρχιτεκτονικής, Εσωτερικής Αρχιτεκτονικής, Γραφιστικής, Συντήρησης Έργων Τέχνης).',
         more: [
           'Από την ίδρυσή του το 1993 έως σήμερα, το Εργαστήρι Τέχνης έχει να επιδείξει σχεδόν καθολικά ποσοστά επιτυχίας των μαθητών του για την εισαγωγή συνήθως σε σχολές πρώτης επιλογής τους. Καθοριστική σημασία διαδραματίζουν οι υψηλοί βαθμοί των ειδικών μαθημάτων Ελευθέρου και Γραμμικού Σχεδίου, οι οποίοι πολλές φορές κάνουν τη διαφορά έναντι ακόμη και χαμηλότερων βαθμών στα λοιπά μαθήματα εξέτασης.',
           'Επειδή τα παιδιά στη Γ΄ Λυκείου έχουν ιδιαίτερα φορτωμένο πρόγραμμα, είναι προτιμότερο να ξεκινήσουν τα μαθήματα σχεδίου από τη Β΄ Λυκείου, ώστε να μπορέσουν να καλύψουν με σχετική άνεση και να αφομοιώσουν καλύτερα την ύλη που απαιτείται. Όμως, ακόμη κι αν κάποιος μαθητής ξεκινήσει μαθήματα σχεδίου στη Γ΄ Λυκείου, με μία μεθοδευμένη προσπάθεια του ιδίου και του διδακτικού προσωπικού, μπορεί να καλύψει την ύλη και να φθάσει σε επαρκές για τις εξετάσεις επίπεδο. Το τελικό αποτέλεσμα εξαρτάται και από το γενικότερο πρόγραμμα κάθε υποψηφίου και την προσπάθεια που πρέπει να καταβάλλει για τα λοιπά μαθήματα εξέτασης. Ορισμένοι μαθητές επιλέγουν να ξεκινήσουν την προετοιμασία ιδίως στο Ελεύθερο Σχέδιο από την Α’ Λυκείου, προκειμένου να αφομοιώσουν με άνεση τη σχετική ύλη αλλά και να καλλιεργήσουν τις δεξιότητές τους.',
@@ -348,7 +345,7 @@ button{font:inherit}
         lead: 'Η εισαγωγή στις Σχολές Καλών Τεχνών στην Ελλάδα γίνεται εκτός πανελληνίων εξετάσεων και προϋποθέτει την εξοικείωση με το σύστημα και τις απαιτήσεις των εξετάσεων αλλά και την ουσιαστική γνώση του αντικειμένου (σχέδιο, σύνθεση, χρώμα) που διευκολύνει η μεθοδική ενασχόληση με αυτό μέσω της διδασκαλίας, χρησιμοποιώντας ίσως την πληρέστερη συλλογή εκμαγείων αγαλμάτων από το Εθνικό Αρχαιολογικό Μουσείο και μια πλούσια βιβλιοθήκη βιβλίων τέχνης.',
         when: 'Εξατομικευμένη διδασκαλία, 3 ή 6 πλήρεις ώρες την εβδομάδα. Τετάρτη 17.00–20.00 ή/και Σάββατο 9.30–12.30 ή 12.30–15.30.',
         links: [link('Δείτε φωτογραφίες έργων και του τμήματος', 'kalon')] }),
-      sec({ id: 'fakelos', num: '06', title: 'Τμήμα Δημιουργίας Φακέλου για Σχολές του Εξωτερικού', img: B + '09a94944756566b976dee326d72e4cbd.jpg', imgAlt: 'Έργο μαθητή',
+      sec({ id: 'fakelos', num: '06', title: 'Δημιουργία Φακέλου για Σχολές του Εξωτερικού', img: B + '09a94944756566b976dee326d72e4cbd.jpg', imgAlt: 'Έργο μαθητή',
         lead: 'Πολλές σχολές Καλών Τεχνών ή Αρχιτεκτονικής στο εξωτερικό ζητούν από τους υποψηφίους σπουδαστές την παρουσίαση φακέλου (portfolio) για την επιλογή τους είτε αντί εξετάσεων είτε επί πλέον αυτών.',
         more: [
           'Κάθε σχολή έχει διαφορετικές απαιτήσεις ενώ τα έργα εκτείνονται σε διάφορους τομείς της καλλιτεχνικής δημιουργίας (σχέδια παρατήρησης, σχέδια νεκρής φύσης, σχέδια μοντέλων εκ του φυσικού, σχέδια χαρακτήρων σε κίνηση, σχέδια προσώπων με διαφορετικές εκφράσεις, έργα με χρώμα, φωτογραφίες, γλυπτά, χαρακτικά, video art, καρικατούρες, animation, έργα μικτής τεχνικής, σκηνογραφίες, αγιογραφίες, κλπ.).',
@@ -388,12 +385,11 @@ button{font:inherit}
     nadia: { pics: naIds, cap: 'Έργο της Νάντιας Αδαμοπούλου', note: '', extra: ['Λίστα εκθέσεων', 'Πινακοθήκες και συλλογές', 'Επικοινωνία για αγορά έργων'] }
   };
   var days = [
-    { day: 'ΤΕΤΑΡΤΗ', slots: [['17.00–20.00', 'Ελεύθερο Σχέδιο, Ενηλίκων, Καλών Τεχνών']] },
+    { day: 'ΤΕΤΑΡΤΗ', slots: [['17.00–20.00', 'Ελεύθερο Σχέδιο, Τμήμα Ενηλίκων, Τμήμα Καλών Τεχνών']] },
     { day: 'ΠΑΡΑΣΚΕΥΗ', slots: [['16.00–17.30', 'Παιδικό – Εφηβικό · 1ο τμήμα'], ['17.30–19.00', 'Παιδικό – Εφηβικό · 2ο τμήμα'], ['19.00–20.30', 'Παιδικό – Εφηβικό · 3ο τμήμα']] },
-    { day: 'ΣΑΒΒΑΤΟ', slots: [['9.00–12.00', 'Γραμμικό Σχέδιο'], ['9.30–12.30', 'Ελεύθερο Σχέδιο, Ενηλίκων, Καλών Τεχνών'], ['12.30–15.30', 'Ελεύθερο, Γραμμικό, Ενηλίκων, Καλών Τεχνών']] }
+    { day: 'ΣΑΒΒΑΤΟ', slots: [['9.00–12.00', 'Γραμμικό Σχέδιο – 1ο Τμήμα'], ['9.30–12.30', 'Ελεύθερο Σχέδιο, Τμήμα Ενηλίκων, Τμήμα Καλών Τεχνών – 1ο Τμήμα'], ['12.30–15.30', 'Ελεύθερο Σχέδιο, Γραμμικό Σχέδιο, Τμήμα Ενηλίκων, Τμήμα Καλών Τεχνών – 2ο Τμήμα']] }
   ];
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var credit = function (c) { return c.id === 'nadia' ? 'Νάντια Αδαμοπούλου' : 'έργο μαθητή'; };
   sections.forEach(function (c, i) {
     c.label = labels[c.id] || '';
     c.rev = i % 2 === 0 ? 'rev' : '';
@@ -429,7 +425,7 @@ button{font:inherit}
     var depts = ['sxedio', 'paidiko', 'enilikes', 'kalon', 'fakelos'];
     var all = ['ergastiri', 'sxedio', 'paidiko', 'enilikes', 'kalon', 'fakelos', 'programma', 'nadia', 'epikoinonia'];
     return '<header class="hdr"><div class="wrap hin">' +
-      '<button type="button" class="logo" data-act="top"><span class="l1">εργαστήρι τέχνης</span><span class="l2">ΝΑΝΤΙΑ ΑΔΑΜΟΠΟΥΛΟΥ</span></button>' +
+      '<button type="button" class="logo" data-act="top"><span class="l1">Εργαστήρι Τέχνης</span><span class="l2">ΝΑΝΤΙΑ ΑΔΑΜΟΠΟΥΛΟΥ</span></button>' +
       '<nav class="desknav" aria-label="Κύριο μενού">' +
         '<a class="navlink" href="#ergastiri" data-sec="ergastiri">Το Εργαστήρι</a>' +
         '<div class="dd"><button type="button" class="navlink" aria-haspopup="true">Τμήματα ' + chev('#E0662F') + '</button><div class="ddpanel">' +
@@ -440,7 +436,7 @@ button{font:inherit}
         '<a class="navlink" href="#epikoinonia" data-sec="epikoinonia">Επικοινωνία</a>' +
       '</nav>' +
       '<div style="display:flex;align-items:center;gap:12px;flex:0 0 auto"><a class="ctabtn deskcta" href="' + TEL + '">Κλείστε θέση · 694 726 5957</a>' +
-        '<button type="button" class="burger" data-act="nav" aria-label="Μενού" aria-expanded="' + state.navOpen + '"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#171515" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>' +
+        '<button type="button" class="burger" data-act="nav" aria-label="Μενού" aria-expanded="' + state.navOpen + '"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1638" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>' +
       '</div>' +
       '<nav class="wrap mobnav' + (state.navOpen ? ' open' : '') + '" aria-label="Μενού">' + all.map(function (id) { return '<a href="#' + id + '" data-sec="' + id + '">' + esc(shortName[id]) + '</a>'; }).join('') + '</nav>' +
     '</header>';
@@ -460,8 +456,8 @@ button{font:inherit}
     }
     if (state.hero === '2') {
       return '<section id="top" class="hero" aria-label="Εργαστήρι Τέχνης">' + slidesHtml(srcs.slice(1), 'hero', 'mslide') +
-        '<div class="mhin"><div class="wrap"><h1 class="mword"><span class="mw1">εργαστήρι</span><em class="mw2">τέχνης</em></h1>' +
-        '<div class="mmeta"><div style="display:flex;flex-direction:column;gap:14px;max-width:560px"><p style="margin:0;font-size:21px;font-weight:700;line-height:1.45">Άγιος Στέφανος Αττικής · από το 1993</p><p style="margin:0;font-size:19px;line-height:1.6;color:var(--warm)">Ελεύθερο και Γραμμικό Σχέδιο για τις πανελλήνιες, προετοιμασία για Καλών Τεχνών, παιδικό – εφηβικό τμήμα, ενήλικες, φάκελος για σχολές του εξωτερικού.</p></div>' + heroBtns() + '</div></div></div></section>';
+        '<div class="mhin"><div class="wrap"><h1 class="mword"><span class="mw1">Εργαστήρι</span><em class="mw2">Τέχνης</em></h1>' +
+        '<div class="mmeta"><div style="display:flex;flex-direction:column;gap:14px;max-width:640px"><p style="margin:0;font-size:21px;font-weight:700;line-height:1.45">Άγιος Στέφανος Αττικής – από το 1993</p><p style="margin:0;font-size:19px;line-height:1.6;color:var(--warm)">Ελεύθερο και Γραμμικό σχέδιο για τις πανελλήνιες εξετάσεις,<br>Παιδικό και Εφηβικό Τμήμα, Τμήμα Ενηλίκων,<br>προετοιμασία για Σχολές Καλών Τεχνών,<br>φάκελος για σχολές του εξωτερικού</p></div>' + heroBtns() + '</div></div></div></section>';
     }
     return '<section id="top" class="hero" aria-roledescription="carousel" aria-label="Έργα του Εργαστηρίου">' + slidesHtml(srcs, 'hero') +
       '<div class="hgrad" aria-hidden="true"></div><div class="hin1"><div class="wrap">' +
@@ -473,28 +469,22 @@ button{font:inherit}
   }
   function strips() {
     return '<section aria-label="Μέσα κοινωνικής δικτύωσης" style="background:var(--ink)"><div class="wrap" style="padding-block:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px">' +
-      '<span style="font-family:var(--serif);font-style:italic;font-size:22px;color:var(--warm)">Ακολουθήστε το Εργαστήρι</span><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="soc" href="#top" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg></a><a class="soc" href="#top" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></a><a class="soc" href="#top" aria-label="TikTok" title="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a><a class="soc" href="#top" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></section>' +
-      '<section class="facts" aria-label="Με μια ματιά"><div class="wrap factgrid">' +
-        '<div class="fact"><span class="fn">1993</span><span class="fl">Ίδρυση του Εργαστηρίου στον Άγιο Στέφανο</span></div>' +
-        '<div class="fact"><span class="fn">10/10</span><span class="fl">Πτυχίο ΑΣΚΤ με άριστα, Α΄ Εργαστήρι Δ. Μυταρά</span></div>' +
-        '<div class="fact"><span class="fn">3</span><span class="fl">Ατομικές εκθέσεις της Νάντιας Αδαμοπούλου</span></div>' +
-        '<div class="fact"><span class="fn">4+</span><span class="fl">Από 4 ετών έως ενήλικες, ατομική διδασκαλία</span></div>' +
-      '</div></section>';
+      '<span style="font-family:var(--serif);font-style:italic;font-size:22px;color:var(--warm)">Ακολουθήστε το Εργαστήρι</span><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="soc" href="#top" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></svg></a><a class="soc" href="#top" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg></a><a class="soc" href="#top" aria-label="TikTok" title="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg></a><a class="soc" href="#top" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a></div></div></section>';
   }
   var tileLine = { ergastiri: 'Από το 1993 στον Άγιο Στέφανο', sxedio: 'Προετοιμασία για τις πανελλήνιες', paidiko: 'Από 4 ετών, κάθε Παρασκευή', enilikes: 'Ζωγραφική, σχέδιο, αγιογραφία', kalon: 'Εισαγωγή στις Σχολές Καλών Τεχνών', fakelos: 'Portfolio για σχολές του εξωτερικού', nadia: 'Η ζωγράφος που διδάσκει στο Εργαστήρι' };
   function tiles() {
     return '<section id="tmimata" aria-label="Τμήματα" style="scroll-margin-top:var(--hdr)"><div class="tiles">' +
       sections.map(function (c) {
         return '<a class="tile' + (c.id === 'ergastiri' ? ' wide' : '') + '" href="#' + c.id + '" data-sec="' + c.id + '"><img src="' + esc(c.img) + '" alt="" loading="lazy" decoding="async"><span class="tshade" aria-hidden="true"></span>' +
-          '<span class="ttext"><span class="tname">' + esc(shortName[c.id]) + '</span><span class="tline">' + esc(tileLine[c.id] || '') + '</span><span class="tmore">Περισσότερα <span aria-hidden="true">→</span></span></span><span class="tcredit">' + credit(c) + '</span></a>';
+          '<span class="ttext"><span class="tname">' + esc(shortName[c.id]) + '</span><span class="tline">' + esc(tileLine[c.id] || '') + '</span><span class="tmore">Περισσότερα <span aria-hidden="true">→</span></span></span></a>';
       }).join('') + '</div></section>';
   }
   function programma() {
     return '<section id="programma" class="prog" aria-label="Πρόγραμμα μαθημάτων"><div class="wrap"><h2 style="margin:0;font-size:28px;font-weight:800;letter-spacing:-.015em">Πρόγραμμα</h2><div class="days">' +
       days.map(function (d) { return '<div class="daycol"><span class="dlbl">' + d.day + '</span>' + d.slots.map(function (s) { return '<div class="slot"><b>' + s[0] + '</b><span>' + s[1].split(', ').map(function (x) { return '<span class="nw">' + esc(x) + '</span>'; }).join(', ') + '</span></div>'; }).join('') + '</div>'; }).join('') +
-      '</div><p class="progx"><b>Φάκελος εξωτερικού:</b> εξατομικευμένη διδασκαλία, κατόπιν συνεννόησης.</p></div></section>';
+      '</div><p class="progx"><b>Φάκελος για σχολές εξωτερικού:</b> κατόπιν συνεννόησης</p></div></section>';
   }
-  var facts = { ergastiri: 'Άγιος Στέφανος · από το 1993', sxedio: 'Υποψήφιοι πανελληνίων · Τετάρτη & Σάββατο', paidiko: 'Από 4 ετών · Παρασκευή 16.00, 17.30 ή 19.00 · 1,5 ώρα', enilikes: 'Τετάρτη 17.00–20.00 · Σάββατο πρωί ή μεσημέρι', kalon: 'Υποψήφιοι Σχολών Καλών Τεχνών · Τετάρτη & Σάββατο', fakelos: 'Εξατομικευμένα, κατόπιν συνεννόησης', nadia: 'Ζωγράφος · Πτυχίο ΑΣΚΤ με άριστα' };
+  var facts = { ergastiri: 'Άγιος Στέφανος · από το 1993', sxedio: 'υποψήφιοι πανελληνίων – Τετάρτη απόγευμα & Σάββατο πρωί ή μεσημέρι', paidiko: 'από 4 ετών – Παρασκευή απόγευμα', enilikes: 'Τετάρτη απόγευμα & Σάββατο πρωί ή μεσημέρι', kalon: 'Τετάρτη απόγευμα & Σάββατο πρωί ή μεσημέρι', fakelos: 'κατόπιν συνεννόησης' };
   var factsLine = function (c) { return facts[c.id] ? '<p class="tfacts">' + esc(facts[c.id]) + '</p>' : ''; };
   function eyebrow(c) { return ''; }
   function bands() {
@@ -513,7 +503,7 @@ button{font:inherit}
       return '<section id="' + c.id + '" class="fband ' + c.rev + '">' + slidesHtml(ids, 'f-' + c.id) +
         '<div class="fscrim" aria-hidden="true"></div><div class="wrap fin"><div class="fpanel rv">' + eyebrow(c) +
         '<h2 class="bh2" style="font-size:clamp(32px,3.6vw,46px)">' + esc(c.title) + '</h2>' + factsLine(c) + '<p class="lead">' + esc(c.lead) + '</p>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:10px 18px;padding-top:4px"><button type="button" class="morebtn" data-page="' + c.id + '">Λεπτομέρειες &amp; φωτογραφίες <span aria-hidden="true">→</span></button></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px 18px;padding-top:4px"><button type="button" class="morebtn" data-page="' + c.id + '">Διδασκαλία &amp; φωτογραφίες <span aria-hidden="true">→</span></button></div>' +
         '</div></div>' + (c.list.length ? '<div class="count" aria-hidden="true" data-count="f-' + c.id + '"></div>' : '') + '</section>';
     }).join('');
   }
@@ -523,24 +513,42 @@ button{font:inherit}
     var pics = p.pics.map(function (id, j) { return { src: B + id + '.jpg', cap: p.cap + (c.id === 'nadia' && galleries.nadia ? '' : '') }; });
     window.__pics = pics;
     return '<div class="pagefade"><section class="dhero' + plain + '">' + slidesHtml(c.list.map(function (id) { return B + id + '.jpg'; }), 'd-' + c.id) +
-      '<div class="dscrim" aria-hidden="true"></div><div class="wrap dheroin"><button type="button" class="back" data-act="home">← Αρχική</button>' + eyebrow(c) + '<h1 class="dh1">' + esc(c.title) + '</h1>' + factsLine(c) + '</div></section>' +
+      '<div class="dscrim" aria-hidden="true"></div><div class="wrap dheroin"><button type="button" class="back" data-sec="' + c.id + '">← Αρχική</button>' + eyebrow(c) + '<h1 class="dh1">' + esc(c.title) + '</h1>' + factsLine(c) + '</div></section>' +
       '<section class="wrap dbody"><div class="dtext"><p class="first">' + esc(c.lead) + '</p>' + c.more.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
       '<aside class="aside">' + (c.when ? '<div class="abox"><span class="albl">ΠΡΟΓΡΑΜΜΑ</span><span>' + esc(c.when) + '</span></div>' : '') +
       '</aside></section>' +
       '<section class="wrap" style="padding-bottom:96px"><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:28px"><h2 style="margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em">Φωτογραφίες</h2><span style="font-size:17px;color:#7A726A">' + (p.pics.length ? p.pics.length + (p.pics.length === 1 ? ' φωτογραφία' : ' φωτογραφίες') + ' · πατήστε για μεγέθυνση' : '') + '</span></div>' +
-      (p.pics.length ? '<div class="grid">' + pics.map(function (g, j) { return '<button type="button" class="thumb" data-lb="' + j + '" aria-label="Μεγέθυνση: ' + esc(g.cap) + ' ' + (j + 1) + '"><span class="im"><img src="' + esc(g.src) + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async"></span><span class="cap">' + esc(g.cap) + '</span></button>'; }).join('') + '</div>' : '') +
+      (p.pics.length ? '<div class="grid">' + pics.map(function (g, j) { return '<button type="button" class="thumb" data-lb="' + j + '" aria-label="Μεγέθυνση: ' + esc(g.cap) + ' ' + (j + 1) + '"><span class="im"><img src="' + esc(g.src) + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async"></span></button>'; }).join('') + '</div>' : '') +
       (p.note ? '<p class="note">' + esc(p.note) + '</p>' : '') + '</section>' +
       '<section style="background:var(--cream)"><div class="wrap" style="padding-block:56px;display:flex;flex-direction:column;gap:18px"><span class="albl" style="color:var(--deep)">ΔΕΙΤΕ ΚΑΙ</span><div style="display:flex;flex-wrap:wrap;gap:10px">' +
       sections.filter(function (o) { return o.id !== c.id; }).map(function (o) { return '<button type="button" class="chip" data-page="' + o.id + '">' + esc(o.title) + ' →</button>'; }).join('') + '</div></div></section></div>';
   }
+  var LINKS = [
+    ['Υπουργείο Παιδείας', 'https://www.minedu.gov.gr'],
+    ['Σχολή Αρχιτεκτόνων Μηχανικών Εθνικού Μετσόβιου Πολυτεχνείου', 'https://www.arch.ntua.gr'],
+    ['Τμήμα Αρχιτεκτόνων Μηχανικών Αριστοτέλειου Πανεπιστημίου Θεσσαλονίκης', 'https://architecture.web.auth.gr'],
+    ['Τμήμα Αρχιτεκτόνων Πανεπιστημίου Πατρών', 'https://www.arch.upatras.gr'],
+    ['Τμήμα Αρχιτεκτόνων Μηχανικών Πανεπιστημίου Θεσσαλίας', 'https://www.arch.uth.gr', 'Βόλος'],
+    ['Τμήμα Αρχιτεκτόνων Μηχανικών Πανεπιστημίου Ιωαννίνων', 'https://architecture.uoi.gr'],
+    ['Σχολή Αρχιτεκτόνων Μηχανικών Πολυτεχνείου Κρήτης', 'https://www.arch.tuc.gr/el/archi', 'Χανιά'],
+    ['Τμήμα Αρχιτεκτόνων Μηχανικών Δημοκρίτειου Πανεπιστημίου Θράκης', 'https://arch.duth.gr', 'Ξάνθη'],
+    ['Τμήμα Εσωτερικής Αρχιτεκτονικής | Πανεπιστήμιο Δυτικής Αττικής', 'https://ia.uniwa.gr'],
+    ['Τμήμα Εσωτερικής Αρχιτεκτονικής – Σχολή Επιστημών Σχεδιασμού, Διεθνές Πανεπιστήμιο της Ελλάδος', 'https://ia.ihu.gr', 'Σέρρες'],
+    ['Τμήμα Γραφιστικής και Οπτικής Επικοινωνίας | Πανεπιστήμιο Δυτικής Αττικής', 'https://gd.uniwa.gr'],
+    ['Τμήμα Συντήρησης Αρχαιοτήτων και Έργων Τέχνης | Πανεπιστήμιο Δυτικής Αττικής', 'https://cons.uniwa.gr'],
+    ['Ανωτάτη Σχολή Καλών Τεχνών', 'https://www.asfa.gr'],
+    ['Τμήμα Εικαστικών & Εφαρμοσμένων Τεχνών Αριστοτέλειου Πανεπιστημίου Θεσσαλονίκης', 'https://www.vis.auth.gr'],
+    ['Τμήμα Εικαστικών και Εφαρμοσμένων Τεχνών Πανεπιστημίου Δυτικής Μακεδονίας', 'https://eetf.uowm.gr', 'Φλώρινα'],
+    ['Τμήμα Εικαστικών Τεχνών και Επιστημών της Τέχνης – Πανεπιστήμιο Ιωαννίνων', 'https://arts.uoi.gr']
+  ];
   function contact() {
     return '<section id="epikoinonia" class="contact" aria-label="Επικοινωνία"><div class="wrap cin"><div class="rv">' +
       '<h2 class="ch2">Επικοινωνία</h2><p class="cfree"><b>Δωρεάν δοκιμαστικό μάθημα</b> σε όλα τα τμήματα. Καλέστε για να κλείσετε θέση.</p><p style="margin:0;font-size:19px;line-height:1.7;color:var(--warm)">Κοιμήσεως Θεοτόκου 38-40, εμπορικό κέντρο ΕΛΤΑ<br>Άγιος Στέφανος Αττικής, ΤΚ 14565</p>' +
       '<p class="phones"><a href="tel:+302106216687">210 621 6687</a><br><a href="' + TEL + '">694 726 5957</a><br><a href="mailto:nadia.adamopoulou68@gmail.com">nadia.adamopoulou68@gmail.com</a></p>' +
       '<div class="msgrow"><span>Μήνυμα στο 694 726 5957:</span><a class="msg" href="' + VIBER + '">Viber</a><a class="msg" href="' + WA + '">WhatsApp</a></div>' +
       '<a href="https://www.google.com/maps/search/?api=1&amp;query=%CE%9A%CE%BF%CE%B9%CE%BC%CE%AE%CF%83%CE%B5%CF%89%CF%82+%CE%98%CE%B5%CE%BF%CF%84%CF%8C%CE%BA%CE%BF%CF%85+38+%CE%86%CE%B3%CE%B9%CE%BF%CF%82+%CE%A3%CF%84%CE%AD%CF%86%CE%B1%CE%BD%CE%BF%CF%82" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Άνοιγμα στο Google Maps ↗</a></div>' +
-      '<div class="rv" style="flex:1 1 520px"><img src="' + B + 'b3d4edf787024794af754c45ec0e82fa.jpg" alt="Η βιτρίνα του Εργαστηρίου" loading="lazy" style="width:100%;height:340px;object-fit:cover;display:block"><span class="cap" style="color:#9C958B">Η βιτρίνα του Εργαστηρίου</span></div></div></section>' +
-      '<section id="syndesmoi" class="wrap" style="padding-block:64px;display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 48px"><h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em">Σύνδεσμοι</h2><p style="margin:0;font-size:17px;color:var(--muted)">[θα προστεθούν]</p></section>' +
+      '<div class="rv" style="flex:1 1 520px"><img src="' + B + 'b3d4edf787024794af754c45ec0e82fa.jpg" alt="Η βιτρίνα του Εργαστηρίου" loading="lazy" style="width:100%;height:340px;object-fit:cover;display:block"></div></div></section>' +
+      '<section id="syndesmoi" class="wrap" style="padding-block:64px;display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 48px"><h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em;flex-basis:100%">Σύνδεσμοι</h2><ul class="links">' + LINKS.map(function (l) { return '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>' + (l[2] ? ' – ' + esc(l[2]) : '') + '</li>'; }).join('') + '</ul></section>' +
       '<footer class="foot"><div class="wrap"><span>© Εργαστήρι Τέχνης · Άγιος Στέφανος</span><div style="display:flex;flex-wrap:wrap;gap:8px 20px"><a href="#top">Όροι χρήσεως ιστοτόπου</a><a href="#top">Δήλωση προστασίας προσωπικών δεδομένων</a><a href="#top">Δήλωση αποποίησης ευθύνης</a><a href="#top">Όροι χρήσης cookies</a></div><p class="ctrl">Υπεύθυνη επεξεργασίας: Κωνσταντία Αδαμοπούλου, nadia.adamopoulou68@gmail.com</p></div></footer>';
   }
   function switcher() { return '';
@@ -558,9 +566,9 @@ button{font:inherit}
   function lightbox() {
     if (state.lb == null || !lbList.length) return '';
     var g = lbList[state.lb];
-    return '<div class="lb" role="dialog" aria-modal="true" aria-label="' + esc(g.cap) + '"><button type="button" class="lbx" data-act="lbclose" aria-label="Κλείσιμο"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#171515" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>' +
+    return '<div class="lb" role="dialog" aria-modal="true" aria-label="' + esc(g.cap) + '"><button type="button" class="lbx" data-act="lbclose" aria-label="Κλείσιμο"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1638" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>' +
       (lbList.length > 1 ? '<button type="button" class="lbn lbp" data-act="lbprev" aria-label="Προηγούμενη">‹</button><button type="button" class="lbn lbnx" data-act="lbnext" aria-label="Επόμενη">›</button>' : '') +
-      '<img src="' + esc(g.src) + '" alt="' + esc(g.cap) + '"><span class="cap">' + esc(g.cap) + ' · ' + (state.lb + 1) + ' / ' + lbList.length + '</span></div>';
+      '<img src="' + esc(g.src) + '" alt="' + esc(g.cap) + '"><span class="cap">' + (state.lb + 1) + ' / ' + lbList.length + '</span></div>';
   }
   function view() {
     var cur = sections.filter(function (c) { return c.id === state.page; })[0];
@@ -586,7 +594,6 @@ button{font:inherit}
       else {
         var a = t.dataset.act;
         if (a === 'top') goAnchor('top');
-        else if (a === 'home') go('home');
         else if (a === 'nav') set({ navOpen: !state.navOpen });
         else if (a === 'swhide') { store.set('et-sw', '0'); set({ sw: false }); }
         else if (a === 'swshow') { store.set('et-sw', '1'); set({ sw: true }); }
