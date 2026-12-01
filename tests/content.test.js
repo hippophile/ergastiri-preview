@@ -12,6 +12,12 @@ const IDS = ['ergastiri', 'sxedio', 'paidiko', 'enilikes', 'kalon', 'fakelos', '
 (async () => {
   const home = read('home.json'), schedule = read('schedule.json'), contact = read('contact.json'), links = read('links.json');
   const S = Object.fromEntries(IDS.map(id => [id, read('sections/' + id + '.json')]));
+  // the editor drops empty fields when it saves (e.g. no extra paragraphs, no social links) → treat missing as empty
+  IDS.forEach(id => { const s = S[id]; if (s) { s.more = s.more || []; s.subtitle = s.subtitle || ''; s.tileLine = s.tileLine || ''; s.when = s.when || ''; } });
+  if (contact) { contact.social = contact.social || {}; contact.landline = contact.landline || ''; contact.email = contact.email || ''; contact.freeLesson = contact.freeLesson || ''; contact.controller = contact.controller || ''; }
+  if (schedule) { schedule.days = schedule.days || []; schedule.note = schedule.note || ''; schedule.days.forEach(d => { d.slots = d.slots || []; }); }
+  if (home) home.introText = home.introText || '';
+  if (links) links.links = links.links || [];
   ok(!!home && !!schedule && !!contact && !!links && IDS.every(id => S[id]), 'all editor files exist (home, 7 sections, schedule, contact, links)');
   ok(!fs.existsSync(path.join(ROOT, 'a/data/photos.json')), 'old photos.json is gone (photos live in home + section files)');
   if (fails) { console.log('FAILS:', fails); process.exit(1); }

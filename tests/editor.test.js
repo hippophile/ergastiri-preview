@@ -37,11 +37,11 @@ const im = (args) => { try { return execFileSync('magick', ['identify', ...args]
     await q.route('**/data/banner.json*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(Object.assign({}, banner, v)) }));
     await q.goto(BASE + '?t=' + Date.now(), { waitUntil: 'networkidle' }); return q; };
   let q = await variant({ show: false }); ok(!(await q.$('.promo')), 'show:false → no strip'); await q.close();
-  q = await variant({ text: 'Εγγραφές 2027 ανοιχτές', link: 'tel' }); ok(await q.evaluate(() => { const a = document.querySelector('.promo a'); return !!a && a.getAttribute('href') === 'tel:+306947265957' && a.innerText.includes('Εγγραφές 2027 ανοιχτές'); }), 'link:tel → whole strip calls 694 726 5957'); await q.close();
-  q = await variant({ link: 'programma' }); await q.evaluate(() => document.querySelector('.promo a').click()); await q.waitForTimeout(900);
+  q = await variant({ show: true, text: 'Εγγραφές 2027 ανοιχτές', link: 'tel' }); ok(await q.evaluate(() => { const a = document.querySelector('.promo a'); return !!a && a.getAttribute('href') === 'tel:+306947265957' && a.innerText.includes('Εγγραφές 2027 ανοιχτές'); }), 'link:tel → whole strip calls 694 726 5957'); await q.close();
+  q = await variant({ show: true, text: 'Δοκιμή', link: 'programma' }); await q.evaluate(() => document.querySelector('.promo a').click()); await q.waitForTimeout(900);
   ok(await q.evaluate(() => Math.abs(document.getElementById('programma').getBoundingClientRect().top) < 120), 'link:programma → jumps to the timetable'); await q.close();
-  q = await variant({ link: 'none' }); ok(await q.evaluate(() => !!document.querySelector('.promo') && !document.querySelector('.promo a')), 'link:none → plain text'); await q.close();
-  q = await variant({ text: '<img src=x onerror=alert(1)>' }); ok(await q.evaluate(() => !document.querySelector('.promo img')), 'strip text is shown as text, never as code'); await q.close();
+  q = await variant({ show: true, text: 'Δοκιμή', link: 'none' }); ok(await q.evaluate(() => !!document.querySelector('.promo') && !document.querySelector('.promo a')), 'link:none → plain text'); await q.close();
+  q = await variant({ show: true, text: '<img src=x onerror=alert(1)>' }); ok(await q.evaluate(() => !document.querySelector('.promo img')), 'strip text is shown as text, never as code'); await q.close();
   // 3. the page uses photos.json (paths like /ph/pa/x.jpg)
   await p.goto(BASE + '?t=' + Date.now(), { waitUntil: 'networkidle' });
   const hs = await p.evaluate(() => [...document.querySelectorAll('.slide[data-g="hero"] img')].map(i => i.getAttribute('src') || i.dataset.src));
