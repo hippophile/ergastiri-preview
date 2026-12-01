@@ -6,7 +6,7 @@
 <style>
 /* Layout: the school's current page (dark menu, colour photos, cream timetable) rebuilt as a standalone page. Single committed look. */
 :root{
-  --ink:#3F2253; --ink2:#2A1638; --paper:#FFFFFF; --cream:#F6F2EC; --line:#E4DDD2;
+  --ink:#3F2253; --ink2:#2A1638; --brand:#5A2D82; --paper:#FFFFFF; --cream:#F6F2EC; --line:#E4DDD2;
   --muted:#5E574E; --body:#4B3463; --orange:#E0662F; --deep:#B4471A; --peach:#F2B48F; --warm:#F0EBE3;
   --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; --serif:"EB Garamond",Georgia,"Times New Roman",serif; --didot:"GFS Didot",var(--serif);
   --gut:max(24px,env(safe-area-inset-left,0px)); --gutr:max(24px,env(safe-area-inset-right,0px));
@@ -34,7 +34,7 @@ button{font:inherit}
 .lname{display:flex;flex-direction:column;align-items:center}
 .mark{height:46px;width:auto;flex:0 0 auto;display:block}
 .flogo{display:inline-flex;align-items:center;gap:10px}.flogo .mark{height:30px}
-.galh{margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.galh{color:var(--brand);margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em}
 .galsec+.galsec{margin-top:72px}
 .desknav{display:flex;align-items:center;gap:4px 22px}
 .navlink{position:relative;color:#fff;text-decoration:none;font-size:17px;font-weight:700;padding:14px 4px;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -78,7 +78,7 @@ button{font:inherit}
 .dotbtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;padding:0}
 .dot{width:11px;height:11px;border-radius:50%;border:2px solid #fff;display:block}
 .dot.on{background:#fff}
-.mhin{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(42,22,56,.55) 0%,rgba(42,22,56,.34) 45%,rgba(42,22,56,.2) 62%,rgba(42,22,56,.68) 100%)}
+.mhin{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(42,22,56,.5) 0%,rgba(42,22,56,0) 38%,rgba(42,22,56,0) 58%,rgba(42,22,56,.72) 100%)}
 .mhin .wrap{height:100%;padding-top:5vh;padding-bottom:44px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .mword{margin:0;font-weight:800;line-height:.88;letter-spacing:-.04em;font-size:clamp(64px,14vw,210px)}
 .mw1{display:block;animation:mtrack 2s ease both}
@@ -132,7 +132,7 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){.daycol:hover{transform:none}}
 .dlbl{font-size:15px;font-weight:800;letter-spacing:.16em;color:var(--deep)}
 .slot{display:flex;flex-direction:column;gap:3px}
-.slot b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.slot b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand)}
 .slot span{font-size:16px;line-height:1.5;color:var(--body)}
 
 /* bands */
@@ -162,7 +162,7 @@ button{font:inherit}
 .morebtn:hover span{transform:translateX(4px)}
 .morehint{font-size:16px;color:rgba(255,255,255,.72);align-self:center}
 .fband{position:relative;overflow:hidden;background:var(--ink);min-height:800px;scroll-margin-top:var(--hdr)}
-.fscrim{position:absolute;inset:0;background:rgba(42,22,56,.22)}
+.fscrim{position:absolute;inset:0;background:none}
 .fin{position:relative;padding-block:112px;display:flex}
 .fband.rev .fin{justify-content:flex-end}
 .fpanel{width:100%;max-width:620px;box-sizing:border-box;background:rgba(63,34,83,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;padding:44px 44px 40px;display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -175,7 +175,7 @@ button{font:inherit}
 @keyframes pf{from{opacity:0}to{opacity:1}}
 .dhero{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:540px;display:flex;align-items:flex-end}
 .dhero.plain{background:var(--cream);color:var(--ink);min-height:400px}
-.dscrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,22,56,.4) 0%,rgba(42,22,56,.2) 40%,rgba(42,22,56,.88) 100%)}
+.dscrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,22,56,0) 0%,rgba(42,22,56,0) 35%,rgba(42,22,56,.88) 100%)}
 .dhero.plain .dscrim{display:none}
 .dheroin{position:relative;width:100%;padding-block:64px 52px;display:flex;flex-direction:column;gap:18px}
 .dhero.plain .eyebrow{color:var(--deep)}
@@ -211,7 +211,7 @@ button{font:inherit}
 .msgrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:17px;color:#BDB6AC}
 .msg{font-weight:800;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 .msg:hover{color:#fff}
-.foot{background:var(--ink2);color:#9C958B}
+.foot{background:var(--ink);color:#9C958B}
 .foot .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:15px}
 .foot a{color:#9C958B}
 /* free-lesson strip */
@@ -222,8 +222,9 @@ button{font:inherit}
 .progx{margin:0;font-size:17px;color:var(--body)}
 @media (max-width:760px){.onlyd{display:none !important}.dots{display:none}}
 .foot .ctrl{flex-basis:100%;margin:0}
+.prog h2,#syndesmoi h2,.dhero.plain .dh1{color:var(--brand)}
 .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:14px 48px;font-size:17px;line-height:1.5}
-.links a{color:var(--ink);text-underline-offset:3px}
+.links a{color:var(--brand);text-underline-offset:3px}
 .links a:hover{color:var(--deep)}
 /* round-2 fixes */
 .tline{font-size:17px;font-weight:600;line-height:1.35;max-width:30ch;text-shadow:0 1px 8px rgba(42,22,56,.6)}
