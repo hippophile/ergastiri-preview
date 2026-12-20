@@ -1,0 +1,39 @@
+# Every Sunday at night: squash the whole history into one fresh commit, so that the original phone photos
+# (with their GPS location) and old versions don't pile up. The site itself doesn't change.
+# Safety net: a ZIP of the current site is kept as a download on this run for 14 days.
+# NOTE for developers: after a trim, a local copy must be refreshed with
+#   git fetch origin && git reset --hard origin/main
+name: trim-history
+
+on:
+  schedule:
+    - cron: "0 1 * * 0" # Sunday 01:00 UTC = 03:00–04:00 in Greece
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site # never at the same time as a publish
+  cancel-in-progress: false
+
+jobs:
+  trim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Backup of the current site (kept 14 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-backup
+          path: .
+          retention-days: 14
+
+      - name: Squash the history into one commit
+        run: |
+          git config user.name "site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan trimmed
+          git commit -q -m "History trimmed (weekly) – snapshot $(date -u +%F)"
+          git push --force origin trimmed:main

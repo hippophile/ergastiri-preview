@@ -1,0 +1,76 @@
+# Runs on every save (from the editor or from code):
+#   1. cleans new photos (size, hidden data like GPS, small copies) and saves them back
+#   2. runs all site checks
+#   3. publishes the site ONLY if the checks pass — a raw phone photo or a broken edit never goes public
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Photos – shrink, turn upright, remove hidden data, make small copies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+          # phone photos can be 50+ megapixels; raise ImageMagick 6's default safety limits
+          P=$(ls /etc/ImageMagick-*/policy.xml | head -1)
+          sudo sed -i -E 's/(name="memory" value=)"[^"]*"/\1"2GiB"/; s/(name="map" value=)"[^"]*"/\1"4GiB"/; s/(name="disk" value=)"[^"]*"/\1"8GiB"/; s/(name="area" value=)"[^"]*"/\1"1GP"/; s/(name="width" value=)"[^"]*"/\1"64KP"/; s/(name="height" value=)"[^"]*"/\1"64KP"/' "$P"
+          bash tools/process-photos.sh
+
+      - name: Save the cleaned photos back
+        run: |
+          if [ -n "$(git status --porcelain -- ph)" ]; then
+            git config user.name "site-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ph
+            git commit -m "photos: cleaned (size, hidden data, small copies)"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Checks (editor files, every text, photos)
+        run: |
+          npm install --prefix /tmp/pw --no-save --silent playwright-core@1.49.1
+          npx -y playwright@1.49.1 install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          export PWCORE=/tmp/pw/node_modules/playwright-core
+          node tests/editor.test.js
+          node tests/content.test.js
+          node tests/photos.test.js
+          # tests/pdf.test.js checks the client's exact 2026 wording: run it by hand, not as a gate (she may change texts)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
