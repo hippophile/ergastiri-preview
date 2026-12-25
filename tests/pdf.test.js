@@ -17,7 +17,7 @@ let fails = 0; const ok = (n, c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + S
     await p.evaluate(() => document.querySelector('.back').click()); await p.waitForTimeout(300);
   }
   const all = Object.values(pages).join('\n');
-  ok(1, (await p.title()).includes('· A'), "Προτιμητέα η Α' εκδοχή → this is version A");
+  ok(1, (await p.title()).startsWith('Εργαστήρι Τέχνης') && URL.endsWith('/a/'), "Προτιμητέα η Α' εκδοχή → version A is the final site");
   // 3: no black anywhere (text, backgrounds, borders) on home + a dept page
   const blackScan = async () => p.evaluate(() => { const bad = new Set();
     const isBlack = c => { const m = c.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/); if (!m) return false; const [r, g, b2, a] = [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]]; return a > 0.05 && Math.max(r, g, b2) < 70 && Math.abs(r - b2) < 12 && Math.abs(r - g) < 12; };

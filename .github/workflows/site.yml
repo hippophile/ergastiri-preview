@@ -58,12 +58,16 @@ jobs:
           node tests/editor.test.js
           node tests/content.test.js
           node tests/photos.test.js
+          node tests/build.test.js
           # tests/pdf.test.js checks the client's exact 2026 wording: run it by hand, not as a gate (she may change texts)
+
+      - name: Collect only the final site (no old drafts, tests or tools)
+        run: bash tools/build-site.sh preview /tmp/site
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: /tmp/site
 
   deploy:
     needs: build

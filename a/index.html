@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Εργαστήρι Τέχνης · A</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body style="margin:0">
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Εργαστήρι Τέχνης Νάντιας Αδαμοπούλου | Άγιος Στέφανος</title><meta name="description" content="Μαθήματα ζωγραφικής, ελεύθερου και γραμμικού σχεδίου στον Άγιο Στέφανο Αττικής από το 1993. Για παιδιά από 4 ετών, υποψήφιους πανελληνίων και ενηλίκους."><link rel="canonical" href="https://adamopoulou-sxedio.gr/">
+<meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:url" content="https://adamopoulou-sxedio.gr/"><meta property="og:title" content="Εργαστήρι Τέχνης Νάντιας Αδαμοπούλου | Άγιος Στέφανος"><meta property="og:description" content="Μαθήματα ζωγραφικής, ελεύθερου και γραμμικού σχεδίου στον Άγιο Στέφανο Αττικής από το 1993. Για παιδιά από 4 ετών, υποψήφιους πανελληνίων και ενηλίκους."><meta property="og:image" content="https://adamopoulou-sxedio.gr/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body style="margin:0">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -735,7 +739,9 @@ window.__site = function () {
         P.pages[id] = { works: s.works || [] }; if (s.portrait) P.pages[id].portrait = s.portrait; if ((s['class'] || []).length) P.pages[id]['class'] = s['class']; });
       window.CONTENT = C; window.BANNER = C.banner; window.PHOTOS = P;
     }, function () {})
-    .then(function () { window.__site(); });
+    .then(function () { window.__site();
+      // links like /#epikoinonia (old addresses redirect there): the sections exist only after the page is drawn
+      var id = location.hash.slice(1), el = id && document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'instant' }); });
 })();
 </script>
 

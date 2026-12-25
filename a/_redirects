@@ -1,0 +1,7 @@
+# Old adamopoulou-sxedio.gr addresses → new site (read by Cloudflare)
+/index.php         /              301
+/contact.php       /#epikoinonia  301
+/news.php          /              301
+/pg_view.php       /              301
+/view_cat.php      /#tmimata      301
+/full_product.php  /#ergastiri    301
